@@ -5,25 +5,25 @@ if (!app) throw new Error('Widget root is missing');
 
 const widget = document.createElement('main');
 widget.id = 'widget';
-widget.setAttribute('aria-label', 'Recovered widget');
+widget.setAttribute('aria-label', 'Restored widget');
 
 const header = document.createElement('header');
 header.className = 'widget-header';
 const heading = document.createElement('h1');
-heading.textContent = 'Recovered';
+heading.textContent = 'Restored';
 header.append(heading);
 
 const body = document.createElement('section');
 body.className = 'widget-body';
 body.setAttribute('aria-live', 'polite');
 
-const loading = createState('loading', 'Loading Recovered…');
+const loading = createState('loading', 'Loading Restored…');
 const empty = createState('empty', 'There is nothing to show yet.');
-const error = createState('error', 'Recovered could not be displayed.');
+const error = createState('error', 'Restored could not be displayed.');
 const stale = createState('stale', 'Showing saved information.');
 const data = document.createElement('div');
 data.className = 'state-panel state-content';
-data.setAttribute('aria-label', 'Recovered');
+data.setAttribute('aria-label', 'Restored');
 
 body.append(loading, empty, error, stale, data);
 widget.append(header, body);
