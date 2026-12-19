@@ -156,7 +156,7 @@ body {
 
 .widget-header h1 {
     margin: 0;
-    color: var(--brand-blue);
+    color: var(--brand-green);
     font-size: clamp(1.25rem, 7cqw, 1.75rem);
     line-height: 1.2;
     font-weight: 650;

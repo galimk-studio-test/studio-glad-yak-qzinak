@@ -5,25 +5,25 @@ if (!app) throw new Error('Widget root is missing');
 
 const widget = document.createElement('main');
 widget.id = 'widget';
-widget.setAttribute('aria-label', 'Studio One widget');
+widget.setAttribute('aria-label', 'Recovered widget');
 
 const header = document.createElement('header');
 header.className = 'widget-header';
 const heading = document.createElement('h1');
-heading.textContent = 'Studio One';
+heading.textContent = 'Recovered';
 header.append(heading);
 
 const body = document.createElement('section');
 body.className = 'widget-body';
 body.setAttribute('aria-live', 'polite');
 
-const loading = createState('loading', 'Loading Studio One…');
+const loading = createState('loading', 'Loading Recovered…');
 const empty = createState('empty', 'There is nothing to show yet.');
-const error = createState('error', 'Studio One could not be displayed.');
+const error = createState('error', 'Recovered could not be displayed.');
 const stale = createState('stale', 'Showing saved information.');
 const data = document.createElement('div');
 data.className = 'state-panel state-content';
-data.setAttribute('aria-label', 'Studio One');
+data.setAttribute('aria-label', 'Recovered');
 
 body.append(loading, empty, error, stale, data);
 widget.append(header, body);
@@ -38,7 +38,7 @@ function showState(state) {
     }
 }
 
-/** @param {'loading'|'empty'|'error'|'stale'} state */
+/** @param {'loading'|'empty'|'error'|'stale'} state @param {string} message */
 function createState(state, message) {
     const panel = document.createElement('div');
     panel.className = `state-panel state-${state}`;
@@ -60,8 +60,8 @@ function createState(state, message) {
 showState('data');
 
 function applyTheme() {
-    const themeBlue = getComputedStyle(document.documentElement).getPropertyValue('--brand-blue').trim();
-    if (themeBlue) heading.style.color = themeBlue;
+    const themeGreen = getComputedStyle(document.documentElement).getPropertyValue('--brand-green').trim();
+    if (themeGreen) heading.style.color = themeGreen;
 }
 
 applyTheme();
