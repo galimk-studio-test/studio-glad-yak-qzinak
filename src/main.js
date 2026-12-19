@@ -5,25 +5,25 @@ if (!app) throw new Error('Widget root is missing');
 
 const widget = document.createElement('main');
 widget.id = 'widget';
-widget.setAttribute('aria-label', 'Studio One widget');
+widget.setAttribute('aria-label', 'Studio Two widget');
 
 const header = document.createElement('header');
 header.className = 'widget-header';
 const heading = document.createElement('h1');
-heading.textContent = 'Studio One';
+heading.textContent = 'Studio Two';
 header.append(heading);
 
 const body = document.createElement('section');
 body.className = 'widget-body';
 body.setAttribute('aria-live', 'polite');
 
-const loading = createState('loading', 'Loading Studio One…');
+const loading = createState('loading', 'Loading Studio Two…');
 const empty = createState('empty', 'There is nothing to show yet.');
-const error = createState('error', 'Studio One could not be displayed.');
+const error = createState('error', 'Studio Two could not be displayed.');
 const stale = createState('stale', 'Showing saved information.');
 const data = document.createElement('div');
 data.className = 'state-panel state-content';
-data.setAttribute('aria-label', 'Studio One');
+data.setAttribute('aria-label', 'Studio Two');
 
 body.append(loading, empty, error, stale, data);
 widget.append(header, body);
@@ -38,7 +38,7 @@ function showState(state) {
     }
 }
 
-/** @param {'loading'|'empty'|'error'|'stale'} state */
+/** @param {'loading'|'empty'|'error'|'stale'} state @param {string} message */
 function createState(state, message) {
     const panel = document.createElement('div');
     panel.className = `state-panel state-${state}`;
@@ -56,12 +56,12 @@ function createState(state, message) {
     return panel;
 }
 
-// The standalone title has no remote data to load; begin with its content state.
+// The static widget has no remote data to load; begin with its content state.
 showState('data');
 
 function applyTheme() {
-    const themeBlue = getComputedStyle(document.documentElement).getPropertyValue('--brand-blue').trim();
-    if (themeBlue) heading.style.color = themeBlue;
+    const themeRed = getComputedStyle(document.documentElement).getPropertyValue('--color-destructive').trim();
+    if (themeRed) heading.style.color = themeRed;
 }
 
 applyTheme();
